@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Maxxilot — Doudounes</title>
+<meta name="description" content="Réservez votre doudoune en ligne et récupérez-la au magasin Maxxilot.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maxxilot — Doudounes">
+<meta property="og:description" content="Réservez votre doudoune en ligne et récupérez-la en magasin.">
+<meta property="og:url" content="https://maxxilot.github.io/maxxilotdoudoune/">
+<meta property="og:image" content="https://maxxilot.github.io/maxxilotdoudoune/og-image.jpg">
+<meta property="og:locale" content="fr_FR">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+*{-webkit-tap-highlight-color:transparent}
+:root{
+  --red:#c0392b;--red2:#e74c3c;--yellow:#f1c40f;
+  --black:#111;--black2:#1e1e1e;--bg:#f5f5f5;
+  --white:#fff;--border:#e0e0e0;--text:#1a1a1a;
+  --muted:#6b6b6b;--radius:10px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+
+header{background:#0a0a0a;padding:28px 20px 22px;text-align:center;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,.6);transition:padding .2s ease}
+.logo-img{height:72px;width:auto;position:relative;z-index:1;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6));transition:height .2s ease}
+.tagline{font-size:20px;color:#fff;letter-spacing:.02em;margin-top:10px;font-weight:800;position:relative;z-index:1;text-transform:uppercase;line-height:1.15;max-height:40px;opacity:1;overflow:hidden;transition:max-height .2s ease,opacity .15s ease,margin-top .2s ease}
+.tagline span{color:var(--yellow)}
+.prix-header{font-size:13px;color:#ddd;margin-top:6px;position:relative;z-index:1;letter-spacing:.02em;max-height:20px;opacity:1;overflow:hidden;transition:max-height .2s ease,opacity .15s ease,margin-top .2s ease}
+.prix-header strong{color:var(--yellow)}
+.header-stitch{height:4px;background:var(--red)}
+header.compact{padding:10px 20px}
+header.compact .logo-img{height:40px}
+header.compact .tagline,header.compact .prix-header{max-height:0;opacity:0;margin-top:0}
+header.compact .cart-btn{top:10px}
+
+.cart-btn{position:absolute;top:18px;right:18px;background:var(--yellow);color:var(--black);border:2px solid #fff;border-radius:24px;padding:11px 16px;font-size:17px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:7px;z-index:2;box-shadow:0 3px 12px rgba(0,0,0,.4);transition:top .2s ease}
+.cart-btn:active{transform:scale(0.95)}
+#cartCount{background:var(--red);color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.resa-actions{display:flex;flex-direction:column;gap:10px}
+.btn-add-cart{width:100%;padding:13px;background:#fff;color:var(--text);border:2px solid var(--black);border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:background .15s}
+.btn-add-cart:hover{background:#f4f4f4}
+.btn-add-cart.in-cart{background:#27ae60;color:#fff;border-color:#27ae60}
+.btn-quick-resa{width:100%;padding:14px;background:var(--red);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:opacity .15s}
+.btn-quick-resa:hover{opacity:.9}
+.cart-item-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.cart-item-photo{width:44px;height:58px;border-radius:6px;object-fit:cover;background:#eee;flex-shrink:0}
+.cart-item-info{flex:1;font-size:13px}
+.cart-item-name{font-weight:700;color:var(--text)}
+.cart-item-detail{color:var(--muted);font-size:12px;margin-top:2px}
+.cart-item-price{font-weight:700;color:var(--red);font-size:13px;white-space:nowrap}
+.cart-item-remove{background:none;border:none;color:#999;font-size:18px;cursor:pointer;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.cart-empty{text-align:center;padding:30px 10px;color:var(--muted);font-size:14px}
+.cart-total{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:2px solid var(--text);font-size:16px;font-weight:800;margin-top:4px}
+.price-tag{display:flex;align-items:baseline;gap:6px;margin-top:2px}
+.price-old{font-size:12px;color:#999;text-decoration:line-through}
+.price-new{font-size:15px;font-weight:800;color:var(--red)}
+.add-cart-btn{margin-top:auto;width:100%;padding:9px;background:var(--black);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s}
+.add-cart-btn:hover{background:#333}
+.add-cart-btn.in-cart{background:#27ae60}
+.add-cart-btn:disabled{background:#ccc;cursor:default}
+
+.size-bar{background:var(--black2);border-bottom:2px solid var(--red);padding:12px 16px;position:sticky;top:var(--header-h,175px);z-index:90;display:flex;align-items:center;gap:14px}
+.size-bar-label{font-size:13px;color:#ccc;font-weight:500;white-space:nowrap;flex-shrink:0}
+.size-bar-label span{color:var(--yellow);font-weight:700}
+.size-bar-btns{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;flex:1}
+.size-btn{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:22px;border:1.5px solid #444;background:transparent;font-size:13px;font-weight:700;cursor:pointer;color:#aaa;transition:all .15s;flex-shrink:0}
+.size-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+.size-btn:hover:not(.active){border-color:#888;color:#fff}
+
+.taille-bar{display:none;background:#fff8e1;border-bottom:2px solid var(--yellow);padding:8px 14px;align-items:center;gap:8px;font-size:13px;color:#7c5800;font-weight:600}
+.taille-bar.visible{display:flex}
+.taille-bar span{flex:1}
+.taille-bar button{background:none;border:none;font-size:18px;color:#7c5800;cursor:pointer;line-height:1;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+
+.filters{display:flex;gap:8px;padding:10px 14px;overflow-x:auto;background:#222;border-bottom:1px solid #333}
+.filter-btn{flex-shrink:0;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:22px;border:1.5px solid #444;background:transparent;font-size:13px;font-weight:600;cursor:pointer;color:#aaa;transition:all .15s}
+.filter-btn.active{background:#444;border-color:#666;color:#fff}
+
+.catalogue{padding:14px;display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:480px){.catalogue{grid-template-columns:repeat(2,1fr);gap:16px}}
+@media(min-width:992px){.catalogue{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
+
+.card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;display:flex;flex-direction:column}
+.card-photo{width:100%;aspect-ratio:3/4;background:#e8e8e8;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.card-photo img{width:100%;height:100%;object-fit:cover}
+.card-icon{font-size:52px;opacity:.18}
+.genre-badge{position:absolute;top:8px;left:8px;font-size:10px;font-weight:700;padding:3px 8px;border-radius:10px;letter-spacing:.05em;text-transform:uppercase}
+.badge-homme{background:#111;color:var(--yellow)}
+.badge-femme{background:var(--red);color:#fff}
+.badge-enfant{background:#27760a;color:#fff}
+.taille-badge{position:absolute;top:8px;right:8px;background:var(--yellow);color:#000;font-size:11px;font-weight:800;padding:3px 8px;border-radius:10px}
+/* NOUVEAU : badge stock bas en bas de la photo, pour créer l'urgence produit par produit */
+.stock-badge{position:absolute;bottom:8px;left:8px;background:var(--red);color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:10px}
+.card-body{padding:10px 12px 12px;flex:1;display:flex;flex-direction:column;gap:7px}
+.card-model{font-size:13px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.03em}
+
+.swatches{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.swatch{position:relative;width:24px;height:16px;border-radius:4px;border:1px solid rgba(0,0,0,.15);flex-shrink:0}
+.swatch.unavail{opacity:.3}
+.swatch .swatch-tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%) translateY(4px);background:#222;color:#fff;font-size:11px;font-weight:600;padding:4px 8px;border-radius:5px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s,transform .15s;z-index:10}
+.swatch .swatch-tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#222}
+.swatch:hover .swatch-tip,.swatch.tip-active .swatch-tip{opacity:1;transform:translateX(-50%) translateY(0)}
+.more-colors{font-size:11px;color:var(--muted)}
+
+.sizes{display:flex;gap:4px;flex-wrap:wrap}
+.size-tag{font-size:11px;padding:2px 6px;border:1px solid var(--border);border-radius:4px;color:var(--muted)}
+.size-tag.dispo{border-color:#c0392b55;color:var(--red);background:#fdf0ef;font-weight:600}
+.size-tag.hl{border-color:var(--yellow);color:#7c5800;background:#fff8e1;font-weight:800}
+.no-dispo{font-size:12px;color:#999;font-weight:500}
+
+.btn-resa{margin-top:auto;width:100%;min-height:44px;background:var(--red);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s}
+.btn-resa:hover{background:var(--red2)}
+.btn-resa:disabled{background:#ccc;cursor:default}
+
+.resa-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;overflow-y:auto;padding:16px}
+.resa-overlay.visible{display:block}
+.resa-panel{background:var(--white);border-radius:var(--radius);max-width:480px;margin:0 auto;overflow:hidden}
+.resa-header{background:var(--white);color:var(--text);padding:6px 8px 6px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--red)}
+.resa-header-left h2{font-size:16px;font-weight:700;letter-spacing:.03em;color:var(--text)}
+.resa-header-left p{font-size:12px;color:var(--red);margin-top:2px;font-weight:600}
+.resa-close{font-size:24px;cursor:pointer;background:none;border:none;color:var(--text);opacity:.6;line-height:1;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.resa-body{padding:18px;display:flex;flex-direction:column;gap:16px}
+
+.delai-tag{display:inline-flex;align-items:center;gap:6px;background:#fff8e1;color:#7c5800;font-size:13px;font-weight:600;padding:7px 12px;border-radius:8px;border-left:4px solid var(--yellow)}
+.store-info{background:#f9f9f9;border-radius:8px;padding:12px 14px;display:flex;gap:14px;flex-wrap:wrap;border:1px solid var(--border)}
+.store-col{flex:1;min-width:120px}
+.store-label{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;margin-bottom:3px}
+.store-val{font-size:13px;color:var(--text);line-height:1.5}
+
+.form-label{font-size:12px;font-weight:700;color:var(--text);margin-bottom:8px;display:block;text-transform:uppercase;letter-spacing:.04em}
+
+.form-swatches{display:flex;gap:10px;flex-wrap:wrap}
+.form-swatch{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.form-swatch-dot{width:30px;height:30px;border-radius:50%;border:2px solid rgba(0,0,0,.15);transition:transform .15s}
+.form-swatch.selected .form-swatch-dot{box-shadow:0 0 0 2px var(--white),0 0 0 4px var(--red)}
+.form-swatch.unavail{opacity:.3;cursor:default}
+.form-swatch-label{font-size:10px;color:var(--muted);text-align:center;max-width:44px;line-height:1.2}
+
+.taille-pre{display:inline-flex;align-items:center;gap:8px;background:#fff8e1;border:2px solid var(--yellow);border-radius:8px;padding:8px 14px;font-size:14px;font-weight:700;color:#7c5800}
+.form-sizes{display:flex;gap:6px;flex-wrap:wrap}
+.form-size{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:2px solid var(--border);border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted);background:var(--white);transition:all .15s}
+.form-size.dispo{border-color:#e0a0a0;color:var(--red)}
+.form-size.selected{background:var(--red);border-color:var(--red);color:#fff}
+.form-size.unavail{opacity:.3;cursor:default;text-decoration:line-through}
+
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-row{display:flex;gap:10px}
+.form-row .form-group{flex:1}
+.form-input{width:100%;padding:13px;border:1.5px solid var(--border);border-radius:8px;font-size:16px;color:var(--text);background:var(--white);font-family:inherit;transition:border-color .15s}
+.form-input:focus{outline:none;border-color:var(--red)}
+.email-note{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* NOUVEAU : consentement RGPD, requis avant envoi */
+.consent-row{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:var(--muted);line-height:1.4}
+.consent-row input{margin-top:2px;min-width:18px;min-height:18px}
+
+.btn-submit{width:100%;padding:14px;background:var(--red);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:opacity .15s}
+.btn-submit:hover{opacity:.88}
+.btn-submit:disabled{opacity:.5;cursor:default}
+
+.confirm-box{display:none;background:#eafaf1;border-radius:10px;padding:16px;gap:12px;flex-direction:column;border-left:4px solid #27ae60}
+.confirm-box.visible{display:flex}
+.confirm-text{font-size:13px;color:#1a5c35;line-height:1.6}
+/* NOUVEAU : code de réservation à présenter en magasin, plus fiable que le seul nom */
+.confirm-code{font-size:24px;font-weight:800;letter-spacing:2px;background:#fff;border-radius:8px;padding:12px;text-align:center;color:var(--text)}
+
+.loader{text-align:center;padding:60px 20px;color:var(--muted);font-size:14px}
+.spinner{width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.error-msg{text-align:center;padding:40px 20px;color:var(--red);font-size:14px;line-height:1.7}
+.btn-retry{margin-top:12px;padding:8px 20px;background:var(--red);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header>
+  <picture><source srcset="img/logo.webp" type="image/webp"><img class="logo-img" src="img/logo.jpg" alt="Maxxilot" width="180" height="72"></picture>
+  <div class="tagline">Doudounes <span>· Stock limité · Prix cassés</span></div>
+  <div class="prix-header">Adulte <strong>59€</strong> · Enfant <strong>49€</strong></div>
+  <button class="cart-btn" id="cartBtn" onclick="openCart()">
+    🛍️ <span id="cartCount">0</span>
+  </button>
+</header>
+<div class="header-stitch"></div>
+
+<div class="filters" id="filters">
+  <button class="filter-btn active" data-genre="tous">Tous</button>
+  <button class="filter-btn" data-genre="HOMME">Homme</button>
+  <button class="filter-btn" data-genre="FEMME">Femme</button>
+  <button class="filter-btn" data-genre="ENFANT">Enfant</button>
+</div>
+
+<div class="size-bar">
+  <div class="size-bar-label">Votre taille&nbsp;<span>↓</span></div>
+  <div class="size-bar-btns" id="sizeBarBtns"><div style="font-size:12px;color:#666">Chargement…</div></div>
+</div>
+
+<div class="taille-bar" id="tailleBar">
+  <span id="tailleBarText"></span>
+  <button onclick="clearTaille()">✕</button>
+</div>
+
+<div id="catalogue" class="catalogue">
+  <div class="loader" style="grid-column:1/-1"><div class="spinner"></div>Chargement du catalogue…</div>
+</div>
+
+<!-- Overlay Panier -->
+<div class="resa-overlay" id="cartOverlay">
+  <div class="resa-panel">
+    <div class="resa-header">
+      <div class="resa-header-left">
+        <h2>Mon panier</h2>
+        <p id="cartSubtitle"></p>
+      </div>
+      <button class="resa-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="resa-body">
+      <div id="cartItemsList"></div>
+      <div class="cart-total" id="cartTotal" style="display:none"></div>
+      <button class="btn-submit" id="btnCartContinue" onclick="openCartForm()">Continuer</button>
+    </div>
+  </div>
+</div>
+
+<div class="resa-overlay" id="resaOverlay">
+  <div class="resa-panel">
+    <div class="resa-header">
+      <div class="resa-header-left">
+        <h2 id="resaTitle">Réserver</h2>
+        <p id="resaSubtitle"></p>
+      </div>
+      <button class="resa-close" onclick="closeResa()">✕</button>
+    </div>
+
+    <div class="resa-body">
+      <div class="delai-tag">⏰ À récupérer sous 7 jours après confirmation</div>
+      <div>
+        <label class="form-label">Taille</label>
+        <div id="resaTailleZone"></div>
+      </div>
+      <div>
+        <label class="form-label">Couleur</label>
+        <div class="form-swatches" id="resaSwatches"></div>
+      </div>
+      <div class="resa-actions">
+        <button class="btn-add-cart" id="btnAddCart" onclick="addToCart()">🛍️ Ajouter au panier</button>
+        <button class="btn-quick-resa" id="btnQuickResa" onclick="quickResa()">Réserver maintenant</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Overlay coordonnées client (étape finale, depuis le panier) -->
+<div class="resa-overlay" id="formOverlay">
+  <div class="resa-panel">
+    <div class="resa-header">
+      <div class="resa-header-left">
+        <h2>Vos coordonnées</h2>
+        <p id="formSubtitle"></p>
+      </div>
+      <button class="resa-close" onclick="closeForm()">✕</button>
+    </div>
+    <div class="resa-body">
+      <div class="store-info">
+        <div class="store-col">
+          <div class="store-label">📍 Adresse</div>
+          <div class="store-val">18 Rue du Moulin aux Moines<br>72650 La Chapelle-Saint-Aubin</div>
+        </div>
+        <div class="store-col">
+          <div class="store-label">🕐 Horaires</div>
+          <div class="store-val">Lun–Ven : 10h–12h30 et 14h–19h<br>Samedi : 10h–19h</div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Nom</label>
+          <input class="form-input" type="text" id="inputNom" placeholder="Votre nom" autocomplete="family-name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Prénom</label>
+          <input class="form-input" type="text" id="inputPrenom" placeholder="Votre prénom" autocomplete="given-name">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Téléphone</label>
+        <input class="form-input" type="tel" id="inputTel" placeholder="06 xx xx xx xx" autocomplete="tel">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" id="inputEmail" placeholder="votre@email.com" autocomplete="email">
+        <div class="email-note">📩 Confirmation + rappel J-2 envoyés automatiquement.</div>
+      </div>
+      <label class="consent-row">
+        <input type="checkbox" id="inputConsent">
+        J'accepte que Maxxilot utilise mes coordonnées pour confirmer et me rappeler cette réservation.
+      </label>
+      <button class="btn-submit" id="btnSubmit" onclick="submitResa()">Confirmer ma réservation</button>
+      <div class="confirm-box" id="confirmBox">
+        <div class="confirm-code" id="confirmCode"></div>
+        <div class="confirm-text" id="confirmText"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const GAS_URL = "https://script.google.com/macros/s/AKfycbzzrIF8SKadvDSQmWEyLbGDr3EziKE_Z6NHya-gg7jsFifeiSyyNTp_9JJEGRy3EDj-KQ/exec";
+const ORDRE_TAILLES = ["XXS","XS","S","M","L","XL","XXL","2XL","3XL","XXXL","4XL","5XL","2 ANS","4 ANS","6 ANS","6-8 ANS","8 ANS","10 ANS","12-14 ANS","14-16 ANS","36","38","40","42","44","46","48","50","52","54"];
+
+const COLOR_HEX = {
+  "ANTHRACITE": "#615857","ARMY KAKI": "#675845","BEIGE": "#CEB49D","BEIGE LEOPARD": "#C9A876",
+  "BLANC": "#EDEBEB","BLEU": "#46647F","BLEU FONCE": "#0E111E","BLEU JEAN": "#46647F","BLUE STONE": "#47515A",
+  "COBALTE": "#253668","DARK CHERRY": "#532E3B","DARK GREEN": "#16463F","ELECTRIQUE PINK": "#EA27C2",
+  "FLAMME ROUGE": "#DD4124","KAKI": "#626147","LEMONADE": "#EFDC75","MARINE": "#0E111E","MARRON": "#392E2D",
+  "NATURAL": "#DDD5C7","NOIRE": "#2D2C2F","ORANGE": "#EB6440","PERSIAN GREEN": "#19796F","PINK": "#DD5B8C",
+  "ROSE": "#DD5B8C","ROUGE": "#AD1236","TAUPE": "#6D625B","VERT": "#447B6C","VERT DIP FOREST": "#223631",
+  "VIBRA PINK": "#F57F8E",
+};
+
+const PHOTOS = {
+  "ARAFO": "img/products/arafo","CARLA": "img/products/carla","CARLA PRINT": "img/products/carla-print",
+  "CHA": "img/products/cha","CLOE": "img/products/cloe","FRANTZ": "img/products/frantz",
+  "GRINADA": "img/products/grinada","HUGO": "img/products/hugo","MAIA": "img/products/maia",
+  "MAT": "img/products/mat","NICO": "img/products/nico","SAOUDA": "img/products/saouda",
+  "TOM": "img/products/tom","VERO": "img/products/vero","ZOE": "img/products/zoe",
+};
+
+// Seuil sous lequel on affiche un badge "stock bas" sur la carte produit
+const SEUIL_STOCK_BAS = 3;
+
+let allArticles = [], activeGenre = "tous", activeTaille = null;
+let resaState = { modele:null, genre:null, couleur:null, taille:null, articleId:null };
+let cartItems = [];
+
+function photoTag(base, alt, cls, lazy) {
+  if (!base) return "";
+  const clsAttr = cls ? ` class="${cls}"` : "";
+  const loadingAttr = lazy ? ' loading="lazy"' : "";
+  return `<picture><source srcset="${base}.webp" type="image/webp">` +
+    `<img${clsAttr} src="${base}.jpg" alt="${alt}"${loadingAttr} decoding="async"></picture>`;
+}
+
+async function loadCatalogue() {
+  try {
+    const res = await fetch(GAS_URL, { method:"GET", redirect:"follow", cache:"no-cache" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    allArticles = data.articles || [];
+    if (!allArticles.length) throw new Error("Catalogue vide");
+    renderSizeBar();
+    renderCatalogue();
+  } catch(e) {
+    document.getElementById("catalogue").innerHTML =
+      `<div class="error-msg" style="grid-column:1/-1">
+        ❌ Impossible de charger le catalogue.<br>
+        <small style="color:#999">${e.message}</small><br>
+        <button class="btn-retry" onclick="loadCatalogue()">Réessayer</button>
+      </div>`;
+    document.getElementById("sizeBarBtns").innerHTML = "";
+  }
+}
+
+function renderSizeBar() {
+  const base = activeGenre === "tous" ? allArticles : allArticles.filter(a => a.genre === activeGenre);
+  const dispos = [...new Set(
+    base.filter(a => a.statut === "DISPONIBLE").map(a => a.taille)
+  )].sort((a,b) => {
+    const ia = ORDRE_TAILLES.indexOf(a), ib = ORDRE_TAILLES.indexOf(b);
+    if (ia>=0 && ib>=0) return ia-ib;
+    if (ia>=0) return -1; if (ib>=0) return 1;
+    return a.localeCompare(b);
+  });
+  if (activeTaille && !dispos.includes(activeTaille)) {
+    activeTaille = null;
+    document.getElementById("tailleBar").classList.remove("visible");
+  }
+  document.getElementById("sizeBarBtns").innerHTML = dispos.length
+    ? dispos.map(t => `<button class="size-btn${activeTaille===t?" active":""}" onclick="selectTaille(\`${t}\`)">${t}</button>`).join("")
+    : '<div style="font-size:12px;color:#666">Aucune taille disponible</div>';
+}
+
+function selectTaille(t) {
+  activeTaille = activeTaille === t ? null : t;
+  renderSizeBar();
+  const bar = document.getElementById("tailleBar");
+  if (activeTaille) {
+    bar.classList.add("visible");
+    document.getElementById("tailleBarText").textContent =
+      `✅ Taille ${activeTaille} sélectionnée — modèles disponibles affichés`;
+  } else {
+    bar.classList.remove("visible");
+  }
+  renderCatalogue();
+}
+
+function clearTaille() { selectTaille(activeTaille); }
+
+function baseModele(modele) { return modele.replace(/\s+NOOS$/i, "").trim(); }
+function groupByModel(articles) {
+  const g = {};
+  articles.forEach(a => {
+    const base = baseModele(a.modele);
+    if (!g[base]) g[base] = { modele:base, nomAffiche: (a.nomAffiche||a.modele).replace(/\s+Col Haut$/i,"").trim(), genre:a.genre, articles:[] };
+    g[base].articles.push(a);
+  });
+  return Object.values(g);
+}
+
+function renderCatalogue() {
+  let filtered = activeGenre === "tous" ? allArticles : allArticles.filter(a => a.genre === activeGenre);
+  let groups = groupByModel(filtered);
+  if (activeTaille) {
+    groups = groups.filter(g => g.articles.some(a => a.taille === activeTaille && a.statut === "DISPONIBLE"));
+  }
+  const el = document.getElementById("catalogue");
+  if (!groups.length) {
+    el.innerHTML = `<div class="loader" style="grid-column:1/-1">
+      ${activeTaille ? `Aucun modèle disponible en taille <strong>${activeTaille}</strong>.` : "Aucun article dans cette catégorie."}
+    </div>`;
+    return;
+  }
+  el.innerHTML = groups.map(renderCard).join("");
+}
+
+function renderCard(g) {
+  const dispos        = g.articles.filter(a => a.statut === "DISPONIBLE");
+  const dispoCouleurs = [...new Set(dispos.map(a => a.couleur))];
+  const toutesColors  = [...new Set(g.articles.map(a => a.couleur))];
+  const dispoTailles  = [...new Set(dispos.map(a => a.taille))].sort((a,b) => {
+    const ia = ORDRE_TAILLES.indexOf(a), ib = ORDRE_TAILLES.indexOf(b);
+    if (ia>=0 && ib>=0) return ia-ib;
+    if (ia>=0) return -1; if (ib>=0) return 1;
+    return a.localeCompare(b);
+  });
+
+  const photoUrl = PHOTOS[g.modele] || "";
+  const genreLabel = g.genre.charAt(0) + g.genre.slice(1).toLowerCase();
+  const badgeClass = g.genre==="HOMME" ? "badge-homme" : g.genre==="FEMME" ? "badge-femme" : "badge-enfant";
+
+  const swatchesHtml = toutesColors.map(col => {
+    const hex = COLOR_HEX[col] || "#ccc";
+    const ok  = activeTaille
+      ? dispos.some(a => a.couleur === col && a.taille === activeTaille)
+      : dispoCouleurs.includes(col);
+    return `<div class="swatch${ok?"":" unavail"}" style="background:${hex}" onclick="toggleSwatchTip(this,event)"><span class="swatch-tip">${col}</span></div>`;
+  }).join("");
+
+  const taillesHtml = dispoTailles.length
+    ? dispoTailles.map(t => `<span class="size-tag dispo${t===activeTaille?" hl":""}">${t}</span>`).join("")
+    : '<span class="no-dispo">Épuisé</span>';
+
+  const tailleBadge = (activeTaille && dispoTailles.includes(activeTaille))
+    ? `<span class="taille-badge">${activeTaille} ✓</span>` : "";
+
+  // NOUVEAU : badge "plus que X en stock" quand le stock total dispo est bas, pour créer l'urgence
+  const stockBadge = (dispos.length > 0 && dispos.length <= SEUIL_STOCK_BAS)
+    ? `<span class="stock-badge">Plus que ${dispos.length} en stock</span>` : "";
+
+  const btnLabel = (activeTaille && dispoTailles.includes(activeTaille))
+    ? `Réserver en ${activeTaille}` : "Réserver";
+
+  const prixVendu = g.articles[0]?.prix || 0;
+  const priceHtml = prixVendu
+    ? `<div class="price-tag"><span class="price-new">${prixVendu}€</span></div>`
+    : "";
+
+  return `
+  <div class="card">
+    <div class="card-photo">
+      ${photoUrl ? photoTag(photoUrl, g.modele, "", true) : '<span class="card-icon">🧥</span>'}
+      <span class="genre-badge ${badgeClass}">${genreLabel}</span>
+      ${tailleBadge}
+      ${stockBadge}
+    </div>
+    <div class="card-body">
+      <div class="card-model">${g.nomAffiche}</div>
+      ${priceHtml}
+      <div class="swatches">${swatchesHtml}</div>
+      <div class="sizes">${taillesHtml}</div>
+      <button class="btn-resa" ${!dispos.length?"disabled":""} onclick="openResa('${g.modele}','${g.genre}')">
+        ${!dispos.length ? "Épuisé" : btnLabel}
+      </button>
+    </div>
+  </div>`;
+}
+
+function toggleSwatchTip(el, event) {
+  event.stopPropagation();
+  document.querySelectorAll(".swatch.tip-active").forEach(s => { if (s!==el) s.classList.remove("tip-active"); });
+  el.classList.toggle("tip-active");
+  if (el.classList.contains("tip-active")) {
+    setTimeout(() => el.classList.remove("tip-active"), 2000);
+  }
+}
+
+document.getElementById("filters").addEventListener("click", e => {
+  if (!e.target.dataset.genre) return;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  e.target.classList.add("active");
+  activeGenre = e.target.dataset.genre;
+  renderSizeBar();
+  renderCatalogue();
+});
+
+function openResa(modele, genre) {
+  const groupe = groupByModel(allArticles).find(g => g.modele === modele);
+  resaState = { modele, genre, nomAffiche: groupe ? groupe.nomAffiche : modele, couleur:null, taille:activeTaille, articleId:null };
+  document.getElementById("resaTitle").textContent = groupe ? groupe.nomAffiche : modele;
+  document.getElementById("resaSubtitle").textContent = genre.charAt(0)+genre.slice(1).toLowerCase();
+  document.getElementById("btnAddCart").disabled = false;
+  document.getElementById("btnAddCart").classList.remove("in-cart");
+  document.getElementById("btnAddCart").textContent = "🛍️ Ajouter au panier";
+  renderResaTaille();
+  renderResaSwatches();
+  document.getElementById("resaOverlay").classList.add("visible");
+  document.body.style.overflow = "hidden";
+}
+function closeResa() {
+  document.getElementById("resaOverlay").classList.remove("visible");
+  document.body.style.overflow = "";
+}
+
+function renderResaTaille() {
+  const el = document.getElementById("resaTailleZone");
+  const arts   = allArticles.filter(a => baseModele(a.modele) === resaState.modele);
+  const dispos = [...new Set(arts.filter(a => a.statut==="DISPONIBLE").map(a => a.taille))];
+  const toutes = [...new Set(arts.map(a => a.taille))].sort((a,b) => {
+    const ia = ORDRE_TAILLES.indexOf(a), ib = ORDRE_TAILLES.indexOf(b);
+    if (ia>=0 && ib>=0) return ia-ib;
+    if (ia>=0) return -1; if (ib>=0) return 1;
+    return a.localeCompare(b);
+  });
+
+  if (resaState.taille && !dispos.includes(resaState.taille)) {
+    resaState.taille = null;
+    resaState.couleur = null;
+    resaState.articleId = null;
+  }
+
+  el.innerHTML = `<div class="form-sizes">${toutes.map(t => {
+    const ok = dispos.includes(t), sel = resaState.taille===t;
+    return `<div class="form-size${ok?" dispo":""}${sel?" selected":""}${!ok?" unavail":""}" onclick="${ok?`selectTailleResa('${t}')`:""}">${t}</div>`;
+  }).join("")}</div>`;
+}
+
+function selectTailleResa(taille) {
+  resaState.taille = taille;
+  resaState.couleur = null;
+  resaState.articleId = null;
+  renderResaTaille();
+  renderResaSwatches();
+}
+
+function renderResaSwatches() {
+  const el = document.getElementById("resaSwatches");
+  if (!resaState.taille) {
+    el.innerHTML = `<span style="font-size:13px;color:#999">← Choisissez d'abord une taille</span>`;
+    return;
+  }
+  const arts = allArticles.filter(a => baseModele(a.modele) === resaState.modele && a.taille === resaState.taille);
+  const dispoCouleurs = [...new Set(arts.filter(a => a.statut==="DISPONIBLE").map(a => a.couleur))];
+  const toutesColors = [...new Set(arts.map(a => a.couleur))];
+
+  if (resaState.taille) {
+    const art = allArticles.find(a =>
+      baseModele(a.modele)===resaState.modele && a.couleur===resaState.couleur &&
+      a.taille===resaState.taille && a.statut==="DISPONIBLE"
+    );
+    resaState.articleId = art ? art.id : null;
+  }
+
+  el.innerHTML = toutesColors.map(col => {
+    const hex = COLOR_HEX[col] || "#ccc";
+    const ok  = dispoCouleurs.includes(col);
+    const sel = resaState.couleur === col;
+    return `<div class="form-swatch${sel?" selected":""}${!ok?" unavail":""}" onclick="${ok?`selectCouleur('${col}')`:""}" >
+      <div class="form-swatch-dot" style="background:${hex}"></div>
+      <div class="form-swatch-label">${col}</div>
+    </div>`;
+  }).join("");
+}
+
+function selectCouleur(couleur) {
+  resaState.couleur = couleur;
+  const art = allArticles.find(a =>
+    baseModele(a.modele)===resaState.modele && a.couleur===couleur &&
+    a.taille===resaState.taille && a.statut==="DISPONIBLE"
+  );
+  resaState.articleId = art ? art.id : null;
+  renderResaSwatches();
+}
+
+function addToCart() {
+  if (!resaState.couleur)   { alert("Veuillez choisir une couleur."); return; }
+  if (!resaState.taille)    { alert("Veuillez choisir une taille."); return; }
+  if (!resaState.articleId) { alert("Cet article n'est plus disponible dans cette combinaison."); return; }
+  if (cartItems.some(it => it.articleId === resaState.articleId)) {
+    alert("Cet article est déjà dans votre panier.");
+    return;
+  }
+  const art = allArticles.find(a => a.id === resaState.articleId);
+  cartItems.push({
+    articleId:  resaState.articleId, modele: resaState.modele, nomAffiche: resaState.nomAffiche || resaState.modele,
+    genre: resaState.genre, couleur: resaState.couleur, taille: resaState.taille, prixVendu: art?.prix || 0,
+  });
+  updateCartCount();
+  const btn = document.getElementById("btnAddCart");
+  btn.classList.add("in-cart");
+  btn.textContent = "✅ Ajouté au panier !";
+  setTimeout(() => { closeResa(); }, 700);
+}
+
+function quickResa() {
+  if (!resaState.couleur)   { alert("Veuillez choisir une couleur."); return; }
+  if (!resaState.taille)    { alert("Veuillez choisir une taille."); return; }
+  if (!resaState.articleId) { alert("Cet article n'est plus disponible dans cette combinaison."); return; }
+  const art = allArticles.find(a => a.id === resaState.articleId);
+  const item = {
+    articleId: resaState.articleId, modele: resaState.modele, nomAffiche: resaState.nomAffiche || resaState.modele,
+    genre: resaState.genre, couleur: resaState.couleur, taille: resaState.taille, prixVendu: art?.prix || 0,
+  };
+  if (!cartItems.some(it => it.articleId === item.articleId)) {
+    cartItems.push(item);
+    updateCartCount();
+  }
+  closeResa();
+  openCartForm();
+}
+
+function updateCartCount() {
+  document.getElementById("cartCount").textContent = cartItems.length;
+}
+
+function openCart() {
+  renderCartList();
+  document.getElementById("cartOverlay").classList.add("visible");
+  document.body.style.overflow = "hidden";
+}
+function closeCart() {
+  document.getElementById("cartOverlay").classList.remove("visible");
+  document.body.style.overflow = "";
+}
+
+function renderCartList() {
+  const el = document.getElementById("cartItemsList");
+  const totalEl = document.getElementById("cartTotal");
+  const subEl = document.getElementById("cartSubtitle");
+  const continueBtn = document.getElementById("btnCartContinue");
+
+  subEl.textContent = cartItems.length
+    ? `${cartItems.length} article${cartItems.length>1?"s":""}`
+    : "Votre panier est vide";
+
+  if (!cartItems.length) {
+    el.innerHTML = '<div class="cart-empty">Aucun article ajouté pour le moment.<br>Parcourez le catalogue pour réserver vos doudounes !</div>';
+    totalEl.style.display = "none";
+    continueBtn.disabled = true;
+    continueBtn.textContent = "Continuer";
+    return;
+  }
+
+  continueBtn.disabled = false;
+  continueBtn.textContent = "Continuer";
+
+  el.innerHTML = cartItems.map((it, idx) => {
+    const photo = PHOTOS[it.modele] || "";
+    return `
+    <div class="cart-item-row">
+      ${photo ? photoTag(photo, it.modele, "cart-item-photo", false) : ""}
+      <div class="cart-item-info">
+        <div class="cart-item-name">${it.nomAffiche}</div>
+        <div class="cart-item-detail">${it.couleur} — ${it.taille}</div>
+      </div>
+      <div class="cart-item-price">${it.prixVendu}€</div>
+      <button class="cart-item-remove" onclick="removeFromCart(${idx})">✕</button>
+    </div>`;
+  }).join("");
+
+  const total = cartItems.reduce((sum, it) => sum + (it.prixVendu||0), 0);
+  totalEl.style.display = "flex";
+  totalEl.innerHTML = `<span>Total à payer en magasin</span><span>${total}€</span>`;
+}
+
+function removeFromCart(idx) {
+  cartItems.splice(idx, 1);
+  updateCartCount();
+  renderCartList();
+}
+
+function openCartForm() {
+  if (!cartItems.length) return;
+  closeCart();
+  document.getElementById("formSubtitle").textContent =
+    `${cartItems.length} article${cartItems.length>1?"s":""} à réserver`;
+  ["inputNom","inputPrenom","inputTel","inputEmail"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("inputConsent").checked = false;
+  document.getElementById("confirmBox").classList.remove("visible");
+  document.getElementById("btnSubmit").disabled = false;
+  document.getElementById("btnSubmit").style.display = "";
+  document.getElementById("btnSubmit").textContent = "Confirmer ma réservation";
+  document.getElementById("formOverlay").classList.add("visible");
+  document.body.style.overflow = "hidden";
+}
+function closeForm() {
+  document.getElementById("formOverlay").classList.remove("visible");
+  document.body.style.overflow = "";
+}
+
+// Génère un code court à présenter en magasin — plus fiable que le seul nom pour retrouver la réservation
+function genCode() {
+  return "MX-" + Math.floor(1000 + Math.random()*9000);
+}
+
+async function submitResa() {
+  const nom    = document.getElementById("inputNom").value.trim();
+  const prenom = document.getElementById("inputPrenom").value.trim();
+  const tel    = document.getElementById("inputTel").value.trim();
+  const email  = document.getElementById("inputEmail").value.trim();
+  const consent = document.getElementById("inputConsent").checked;
+
+  if (!cartItems.length)    { alert("Votre panier est vide."); return; }
+  if (!nom)                 { alert("Veuillez entrer votre nom."); return; }
+  if (!prenom)              { alert("Veuillez entrer votre prénom."); return; }
+  if (!tel)                 { alert("Veuillez entrer votre téléphone."); return; }
+  if (!email||!email.includes("@")) { alert("Veuillez entrer un email valide."); return; }
+  if (!consent)             { alert("Merci de cocher la case de consentement pour continuer."); return; }
+
+  const btn = document.getElementById("btnSubmit");
+  btn.disabled = true;
+  btn.textContent = "Envoi en cours…";
+
+  const code = genCode();
+
+  try {
+    // NOTE développeur : le backend (Google Apps Script) ne reçoit pour l'instant que
+    // prenom/telephone/email. "nom" et "code" sont envoyés en plus ci-dessous — il faut
+    // ajouter ces deux colonnes côté Apps Script / Google Sheet pour qu'ils soient stockés
+    // et exploitables en magasin.
+    const res = await fetch(GAS_URL, {
+      method:"POST", redirect:"follow",
+      headers:{"Content-Type":"text/plain"},
+      body:JSON.stringify({ items: cartItems.map(it => it.articleId), nom, prenom, telephone:tel, email, code }),
+    });
+    const text = await res.text();
+    let data;
+    try { data = JSON.parse(text); } catch { throw new Error("Réponse invalide"); }
+
+    if (data.success) {
+      data.articles.forEach(a => {
+        const art = allArticles.find(x => x.id === a.id);
+        if (art) art.statut = "RÉSERVÉ";
+      });
+      renderCatalogue();
+      renderSizeBar();
+
+      const listeHtml = cartItems.map(it =>
+        `<strong>${it.nomAffiche} — ${it.couleur} — ${it.taille}</strong>`
+      ).join("<br>");
+
+      let erreursHtml = "";
+      if (data.erreurs && data.erreurs.length) {
+        erreursHtml = `<br><br>⚠️ ${data.erreurs.length} article(s) n'ont pas pu être réservé(s) (plus disponible(s)).`;
+      }
+
+      document.getElementById("confirmBox").classList.add("visible");
+      document.getElementById("confirmCode").textContent = data.code || code;
+      document.getElementById("confirmText").innerHTML =
+        `<strong>Réservation confirmée !</strong><br>
+        Présentez ce code ou votre nom en boutique. Email envoyé à <strong>${email}</strong> avec le récapitulatif.<br><br>
+        ${listeHtml}<br><br>
+        À récupérer avant le <strong>${data.dateLimite}</strong>.${erreursHtml}<br><br>
+        📍 18 Rue du Moulin aux Moines, 72650 La Chapelle-Saint-Aubin`;
+      btn.style.display = "none";
+
+      cartItems = [];
+      updateCartCount();
+    } else {
+      btn.disabled = false;
+      btn.textContent = "Confirmer ma réservation";
+      alert("Erreur : " + (data.error||"Veuillez réessayer."));
+    }
+  } catch(e) {
+    btn.disabled = false;
+    btn.textContent = "Confirmer ma réservation";
+    alert("Erreur de connexion.\n(" + e.message + ")");
+  }
+}
+
+document.getElementById("resaOverlay").addEventListener("click", function(e) { if (e.target===this) closeResa(); });
+document.getElementById("cartOverlay").addEventListener("click", function(e) { if (e.target===this) closeCart(); });
+document.getElementById("formOverlay").addEventListener("click", function(e) { if (e.target===this) closeForm(); });
+
+function syncHeaderOffset() {
+  const header = document.querySelector("header");
+  document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+}
+syncHeaderOffset();
+window.addEventListener("resize", syncHeaderOffset);
+window.addEventListener("orientationchange", syncHeaderOffset);
+
+const headerEl = document.querySelector("header");
+let headerIsCompact = false;
+let scrollTicking = false;
+function updateHeaderCompact() {
+  const shouldBeCompact = window.scrollY > 40;
+  if (shouldBeCompact !== headerIsCompact) {
+    headerIsCompact = shouldBeCompact;
+    headerEl.classList.toggle("compact", headerIsCompact);
+    setTimeout(syncHeaderOffset, 220);
+  }
+  scrollTicking = false;
+}
+window.addEventListener("scroll", () => {
+  if (!scrollTicking) {
+    requestAnimationFrame(updateHeaderCompact);
+    scrollTicking = true;
+  }
+}, { passive: true });
+
+loadCatalogue();
+</script>
+</body>
+</html>
