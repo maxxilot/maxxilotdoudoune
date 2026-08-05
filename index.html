@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Maxxilot — Doudounes Jott</title>
-<meta name="description" content="Réservez votre doudoune Jott en ligne et récupérez-la au magasin Maxxilot.">
+<title>Maxxilot — Doudounes</title>
+<meta name="description" content="Réservez votre doudoune en ligne et récupérez-la au magasin Maxxilot.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Maxxilot — Doudounes Jott">
-<meta property="og:description" content="Réservez votre doudoune Jott en ligne et récupérez-la en magasin.">
+<meta property="og:title" content="Maxxilot — Doudounes">
+<meta property="og:description" content="Réservez votre doudoune en ligne et récupérez-la en magasin.">
 <meta property="og:url" content="https://maxxilot.github.io/maxxilotdoudoune/">
 <meta property="og:image" content="https://maxxilot.github.io/maxxilotdoudoune/og-image.jpg">
 <meta property="og:locale" content="fr_FR">
@@ -22,38 +22,19 @@
 }
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
 
-/* HEADER */
-header{
-  background:#0a0a0a;
-  padding:28px 20px 22px;text-align:center;position:sticky;top:0;z-index:100;
-  box-shadow:0 4px 20px rgba(0,0,0,.6);
-  transition:padding .2s ease;
-}
+header{background:#0a0a0a;padding:28px 20px 22px;text-align:center;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,.6);transition:padding .2s ease}
 .logo-img{height:72px;width:auto;position:relative;z-index:1;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6));transition:height .2s ease}
-.tagline{
-  font-size:20px;color:#fff;letter-spacing:.02em;margin-top:10px;font-weight:800;
-  position:relative;z-index:1;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  text-transform:uppercase;line-height:1.15;
-  max-height:40px;opacity:1;overflow:hidden;transition:max-height .2s ease,opacity .15s ease,margin-top .2s ease;
-}
+.tagline{font-size:20px;color:#fff;letter-spacing:.02em;margin-top:10px;font-weight:800;position:relative;z-index:1;text-transform:uppercase;line-height:1.15;max-height:40px;opacity:1;overflow:hidden;transition:max-height .2s ease,opacity .15s ease,margin-top .2s ease}
 .tagline span{color:var(--yellow)}
 .prix-header{font-size:13px;color:#ddd;margin-top:6px;position:relative;z-index:1;letter-spacing:.02em;max-height:20px;opacity:1;overflow:hidden;transition:max-height .2s ease,opacity .15s ease,margin-top .2s ease}
 .prix-header strong{color:var(--yellow)}
 .header-stitch{height:4px;background:var(--red)}
-
-/* Header compact : appliqué en JS dès qu'on défile, pour libérer de la place sur le catalogue */
 header.compact{padding:10px 20px}
 header.compact .logo-img{height:40px}
 header.compact .tagline,header.compact .prix-header{max-height:0;opacity:0;margin-top:0}
 header.compact .cart-btn{top:10px}
 
-/* PANIER */
-.cart-btn{
-  position:absolute;top:18px;right:18px;background:var(--yellow);color:var(--black);border:2px solid #fff;
-  border-radius:24px;padding:11px 16px;font-size:17px;font-weight:800;cursor:pointer;
-  display:flex;align-items:center;gap:7px;z-index:2;box-shadow:0 3px 12px rgba(0,0,0,.4);
-  transition:top .2s ease;
-}
+.cart-btn{position:absolute;top:18px;right:18px;background:var(--yellow);color:var(--black);border:2px solid #fff;border-radius:24px;padding:11px 16px;font-size:17px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:7px;z-index:2;box-shadow:0 3px 12px rgba(0,0,0,.4);transition:top .2s ease}
 .cart-btn:active{transform:scale(0.95)}
 #cartCount{background:var(--red);color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
 .resa-actions{display:flex;flex-direction:column;gap:10px}
@@ -79,40 +60,27 @@ header.compact .cart-btn{top:10px}
 .add-cart-btn.in-cart{background:#27ae60}
 .add-cart-btn:disabled{background:#ccc;cursor:default}
 
-/* BARRE TAILLE */
 .size-bar{background:var(--black2);border-bottom:2px solid var(--red);padding:12px 16px;position:sticky;top:var(--header-h,175px);z-index:90;display:flex;align-items:center;gap:14px}
 .size-bar-label{font-size:13px;color:#ccc;font-weight:500;white-space:nowrap;flex-shrink:0}
 .size-bar-label span{color:var(--yellow);font-weight:700}
-/* Une seule ligne qui défile horizontalement (comme les filtres Homme/Femme/Enfant),
-   plutôt que de passer à la ligne : avec "Tous" sélectionné il peut y avoir 15+ tailles
-   mélangées (adulte + enfant), et ça ferait exploser la hauteur de cette barre sticky. */
 .size-bar-btns{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;flex:1}
 .size-btn{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:22px;border:1.5px solid #444;background:transparent;font-size:13px;font-weight:700;cursor:pointer;color:#aaa;transition:all .15s;flex-shrink:0}
 .size-btn.active{background:var(--red);border-color:var(--red);color:#fff}
 .size-btn:hover:not(.active){border-color:#888;color:#fff}
 
-/* BANDEAU TAILLE ACTIVE */
 .taille-bar{display:none;background:#fff8e1;border-bottom:2px solid var(--yellow);padding:8px 14px;align-items:center;gap:8px;font-size:13px;color:#7c5800;font-weight:600}
 .taille-bar.visible{display:flex}
 .taille-bar span{flex:1}
 .taille-bar button{background:none;border:none;font-size:18px;color:#7c5800;cursor:pointer;line-height:1;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 
-/* FILTRES GENRE */
 .filters{display:flex;gap:8px;padding:10px 14px;overflow-x:auto;background:#222;border-bottom:1px solid #333}
 .filter-btn{flex-shrink:0;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:22px;border:1.5px solid #444;background:transparent;font-size:13px;font-weight:600;cursor:pointer;color:#aaa;transition:all .15s}
 .filter-btn.active{background:#444;border-color:#666;color:#fff}
 
-/* BARRE COULEUR REF */
-
-/* CATALOGUE */
-/* Mobile (<480px) : 1 seule colonne pour des cartes bien lisibles au pouce */
 .catalogue{padding:14px;display:grid;grid-template-columns:1fr;gap:14px}
-/* Tablette (480-991px) : 2 colonnes fixes */
 @media(min-width:480px){.catalogue{grid-template-columns:repeat(2,1fr);gap:16px}}
-/* Desktop (≥992px) : autant de colonnes que la largeur le permet */
 @media(min-width:992px){.catalogue{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
 
-/* CARTE */
 .card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;display:flex;flex-direction:column}
 .card-photo{width:100%;aspect-ratio:3/4;background:#e8e8e8;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .card-photo img{width:100%;height:100%;object-fit:cover}
@@ -122,38 +90,29 @@ header.compact .cart-btn{top:10px}
 .badge-femme{background:var(--red);color:#fff}
 .badge-enfant{background:#27760a;color:#fff}
 .taille-badge{position:absolute;top:8px;right:8px;background:var(--yellow);color:#000;font-size:11px;font-weight:800;padding:3px 8px;border-radius:10px}
+/* NOUVEAU : badge stock bas en bas de la photo, pour créer l'urgence produit par produit */
+.stock-badge{position:absolute;bottom:8px;left:8px;background:var(--red);color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:10px}
 .card-body{padding:10px 12px 12px;flex:1;display:flex;flex-direction:column;gap:7px}
 .card-model{font-size:13px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.03em}
 
-/* SWATCHES */
 .swatches{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
 .swatch{position:relative;width:24px;height:16px;border-radius:4px;border:1px solid rgba(0,0,0,.15);flex-shrink:0}
 .swatch.unavail{opacity:.3}
-.swatch .swatch-tip{
-  position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%) translateY(4px);
-  background:#222;color:#fff;font-size:11px;font-weight:600;padding:4px 8px;border-radius:5px;
-  white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s,transform .15s;z-index:10;
-}
-.swatch .swatch-tip::after{
-  content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);
-  border:5px solid transparent;border-top-color:#222;
-}
+.swatch .swatch-tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%) translateY(4px);background:#222;color:#fff;font-size:11px;font-weight:600;padding:4px 8px;border-radius:5px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s,transform .15s;z-index:10}
+.swatch .swatch-tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#222}
 .swatch:hover .swatch-tip,.swatch.tip-active .swatch-tip{opacity:1;transform:translateX(-50%) translateY(0)}
 .more-colors{font-size:11px;color:var(--muted)}
 
-/* TAILLES SUR CARTE */
 .sizes{display:flex;gap:4px;flex-wrap:wrap}
 .size-tag{font-size:11px;padding:2px 6px;border:1px solid var(--border);border-radius:4px;color:var(--muted)}
 .size-tag.dispo{border-color:#c0392b55;color:var(--red);background:#fdf0ef;font-weight:600}
 .size-tag.hl{border-color:var(--yellow);color:#7c5800;background:#fff8e1;font-weight:800}
 .no-dispo{font-size:12px;color:#999;font-weight:500}
 
-/* BOUTON RÉSERVER */
 .btn-resa{margin-top:auto;width:100%;min-height:44px;background:var(--red);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s}
 .btn-resa:hover{background:var(--red2)}
 .btn-resa:disabled{background:#ccc;cursor:default}
 
-/* OVERLAY */
 .resa-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;overflow-y:auto;padding:16px}
 .resa-overlay.visible{display:block}
 .resa-panel{background:var(--white);border-radius:var(--radius);max-width:480px;margin:0 auto;overflow:hidden}
@@ -171,7 +130,6 @@ header.compact .cart-btn{top:10px}
 
 .form-label{font-size:12px;font-weight:700;color:var(--text);margin-bottom:8px;display:block;text-transform:uppercase;letter-spacing:.04em}
 
-/* SWATCHES FORMULAIRE */
 .form-swatches{display:flex;gap:10px;flex-wrap:wrap}
 .form-swatch{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
 .form-swatch-dot{width:30px;height:30px;border-radius:50%;border:2px solid rgba(0,0,0,.15);transition:transform .15s}
@@ -179,7 +137,6 @@ header.compact .cart-btn{top:10px}
 .form-swatch.unavail{opacity:.3;cursor:default}
 .form-swatch-label{font-size:10px;color:var(--muted);text-align:center;max-width:44px;line-height:1.2}
 
-/* TAILLE FORM */
 .taille-pre{display:inline-flex;align-items:center;gap:8px;background:#fff8e1;border:2px solid var(--yellow);border-radius:8px;padding:8px 14px;font-size:14px;font-weight:700;color:#7c5800}
 .form-sizes{display:flex;gap:6px;flex-wrap:wrap}
 .form-size{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:2px solid var(--border);border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted);background:var(--white);transition:all .15s}
@@ -187,21 +144,26 @@ header.compact .cart-btn{top:10px}
 .form-size.selected{background:var(--red);border-color:var(--red);color:#fff}
 .form-size.unavail{opacity:.3;cursor:default;text-decoration:line-through}
 
-/* INPUTS */
 .form-group{display:flex;flex-direction:column;gap:5px}
-/* font-size:16px minimum : évite le zoom automatique iOS Safari au focus d'un champ */
+.form-row{display:flex;gap:10px}
+.form-row .form-group{flex:1}
 .form-input{width:100%;padding:13px;border:1.5px solid var(--border);border-radius:8px;font-size:16px;color:var(--text);background:var(--white);font-family:inherit;transition:border-color .15s}
 .form-input:focus{outline:none;border-color:var(--red)}
 .email-note{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* NOUVEAU : consentement RGPD, requis avant envoi */
+.consent-row{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:var(--muted);line-height:1.4}
+.consent-row input{margin-top:2px;min-width:18px;min-height:18px}
 
 .btn-submit{width:100%;padding:14px;background:var(--red);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:opacity .15s}
 .btn-submit:hover{opacity:.88}
 .btn-submit:disabled{opacity:.5;cursor:default}
 
-.confirm-box{display:none;background:#eafaf1;border-radius:10px;padding:16px;gap:12px;align-items:flex-start;border-left:4px solid #27ae60}
+.confirm-box{display:none;background:#eafaf1;border-radius:10px;padding:16px;gap:12px;flex-direction:column;border-left:4px solid #27ae60}
 .confirm-box.visible{display:flex}
-.confirm-icon{font-size:22px;flex-shrink:0}
 .confirm-text{font-size:13px;color:#1a5c35;line-height:1.6}
+/* NOUVEAU : code de réservation à présenter en magasin, plus fiable que le seul nom */
+.confirm-code{font-size:24px;font-weight:800;letter-spacing:2px;background:#fff;border-radius:8px;padding:12px;text-align:center;color:var(--text)}
 
 .loader{text-align:center;padding:60px 20px;color:var(--muted);font-size:14px}
 .spinner{width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}
@@ -310,9 +272,15 @@ header.compact .cart-btn{top:10px}
           <div class="store-val">Lun–Ven : 10h–12h30 et 14h–19h<br>Samedi : 10h–19h</div>
         </div>
       </div>
-      <div class="form-group">
-        <label class="form-label">Prénom</label>
-        <input class="form-input" type="text" id="inputPrenom" placeholder="Votre prénom" autocomplete="given-name">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Nom</label>
+          <input class="form-input" type="text" id="inputNom" placeholder="Votre nom" autocomplete="family-name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Prénom</label>
+          <input class="form-input" type="text" id="inputPrenom" placeholder="Votre prénom" autocomplete="given-name">
+        </div>
       </div>
       <div class="form-group">
         <label class="form-label">Téléphone</label>
@@ -323,9 +291,13 @@ header.compact .cart-btn{top:10px}
         <input class="form-input" type="email" id="inputEmail" placeholder="votre@email.com" autocomplete="email">
         <div class="email-note">📩 Confirmation + rappel J-2 envoyés automatiquement.</div>
       </div>
+      <label class="consent-row">
+        <input type="checkbox" id="inputConsent">
+        J'accepte que Maxxilot utilise mes coordonnées pour confirmer et me rappeler cette réservation.
+      </label>
       <button class="btn-submit" id="btnSubmit" onclick="submitResa()">Confirmer ma réservation</button>
       <div class="confirm-box" id="confirmBox">
-        <div class="confirm-icon">✅</div>
+        <div class="confirm-code" id="confirmCode"></div>
         <div class="confirm-text" id="confirmText"></div>
       </div>
     </div>
@@ -337,60 +309,30 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbzzrIF8SKadvDSQmWEyLbGD
 const ORDRE_TAILLES = ["XXS","XS","S","M","L","XL","XXL","2XL","3XL","XXXL","4XL","5XL","2 ANS","4 ANS","6 ANS","6-8 ANS","8 ANS","10 ANS","12-14 ANS","14-16 ANS","36","38","40","42","44","46","48","50","52","54"];
 
 const COLOR_HEX = {
-  "ANTHRACITE": "#615857",
-  "ARMY KAKI": "#675845",
-  "BEIGE": "#CEB49D",
-  "BEIGE LEOPARD": "#C9A876",
-  "BLANC": "#EDEBEB",
-  "BLEU": "#46647F",
-  "BLEU FONCE": "#0E111E",
-  "BLEU JEAN": "#46647F",
-  "BLUE STONE": "#47515A",
-  "COBALTE": "#253668",
-  "DARK CHERRY": "#532E3B",
-  "DARK GREEN": "#16463F",
-  "ELECTRIQUE PINK": "#EA27C2",
-  "FLAMME ROUGE": "#DD4124",
-  "KAKI": "#626147",
-  "LEMONADE": "#EFDC75",
-  "MARINE": "#0E111E",
-  "MARRON": "#392E2D",
-  "NATURAL": "#DDD5C7",
-  "NOIRE": "#2D2C2F",
-  "ORANGE": "#EB6440",
-  "PERSIAN GREEN": "#19796F",
-  "PINK": "#DD5B8C",
-  "ROSE": "#DD5B8C",
-  "ROUGE": "#AD1236",
-  "TAUPE": "#6D625B",
-  "VERT": "#447B6C",
-  "VERT DIP FOREST": "#223631",
+  "ANTHRACITE": "#615857","ARMY KAKI": "#675845","BEIGE": "#CEB49D","BEIGE LEOPARD": "#C9A876",
+  "BLANC": "#EDEBEB","BLEU": "#46647F","BLEU FONCE": "#0E111E","BLEU JEAN": "#46647F","BLUE STONE": "#47515A",
+  "COBALTE": "#253668","DARK CHERRY": "#532E3B","DARK GREEN": "#16463F","ELECTRIQUE PINK": "#EA27C2",
+  "FLAMME ROUGE": "#DD4124","KAKI": "#626147","LEMONADE": "#EFDC75","MARINE": "#0E111E","MARRON": "#392E2D",
+  "NATURAL": "#DDD5C7","NOIRE": "#2D2C2F","ORANGE": "#EB6440","PERSIAN GREEN": "#19796F","PINK": "#DD5B8C",
+  "ROSE": "#DD5B8C","ROUGE": "#AD1236","TAUPE": "#6D625B","VERT": "#447B6C","VERT DIP FOREST": "#223631",
   "VIBRA PINK": "#F57F8E",
 };
 
 const PHOTOS = {
-  "ARAFO": "img/products/arafo",
-  "CARLA": "img/products/carla",
-  "CARLA PRINT": "img/products/carla-print",
-  "CHA": "img/products/cha",
-  "CLOE": "img/products/cloe",
-  "FRANTZ": "img/products/frantz",
-  "GRINADA": "img/products/grinada",
-  "HUGO": "img/products/hugo",
-  "MAIA": "img/products/maia",
-  "MAT": "img/products/mat",
-  "NICO": "img/products/nico",
-  "SAOUDA": "img/products/saouda",
-  "TOM": "img/products/tom",
-  "VERO": "img/products/vero",
-  "ZOE": "img/products/zoe",
+  "ARAFO": "img/products/arafo","CARLA": "img/products/carla","CARLA PRINT": "img/products/carla-print",
+  "CHA": "img/products/cha","CLOE": "img/products/cloe","FRANTZ": "img/products/frantz",
+  "GRINADA": "img/products/grinada","HUGO": "img/products/hugo","MAIA": "img/products/maia",
+  "MAT": "img/products/mat","NICO": "img/products/nico","SAOUDA": "img/products/saouda",
+  "TOM": "img/products/tom","VERO": "img/products/vero","ZOE": "img/products/zoe",
 };
+
+// Seuil sous lequel on affiche un badge "stock bas" sur la carte produit
+const SEUIL_STOCK_BAS = 3;
 
 let allArticles = [], activeGenre = "tous", activeTaille = null;
 let resaState = { modele:null, genre:null, couleur:null, taille:null, articleId:null };
-let cartItems = []; // [{ articleId, modele, nomAffiche, genre, couleur, taille, prixVendu, prixBarre }]
+let cartItems = [];
 
-// Construit une balise <picture> WebP + fallback JPEG à partir d'un chemin sans extension (ex: "img/products/arafo")
 function photoTag(base, alt, cls, lazy) {
   if (!base) return "";
   const clsAttr = cls ? ` class="${cls}"` : "";
@@ -399,7 +341,6 @@ function photoTag(base, alt, cls, lazy) {
     `<img${clsAttr} src="${base}.jpg" alt="${alt}"${loadingAttr} decoding="async"></picture>`;
 }
 
-// ── CHARGEMENT ──────────────────────────────────────────────
 async function loadCatalogue() {
   try {
     const res = await fetch(GAS_URL, { method:"GET", redirect:"follow", cache:"no-cache" });
@@ -421,7 +362,6 @@ async function loadCatalogue() {
   }
 }
 
-// ── BARRE TAILLES ───────────────────────────────────────────
 function renderSizeBar() {
   const base = activeGenre === "tous" ? allArticles : allArticles.filter(a => a.genre === activeGenre);
   const dispos = [...new Set(
@@ -432,7 +372,6 @@ function renderSizeBar() {
     if (ia>=0) return -1; if (ib>=0) return 1;
     return a.localeCompare(b);
   });
-  // Si la taille active n'existe plus dans ce genre, on la réinitialise
   if (activeTaille && !dispos.includes(activeTaille)) {
     activeTaille = null;
     document.getElementById("tailleBar").classList.remove("visible");
@@ -458,10 +397,7 @@ function selectTaille(t) {
 
 function clearTaille() { selectTaille(activeTaille); }
 
-// ── CATALOGUE ───────────────────────────────────────────────
-function baseModele(modele) {
-  return modele.replace(/\s+NOOS$/i, "").trim();
-}
+function baseModele(modele) { return modele.replace(/\s+NOOS$/i, "").trim(); }
 function groupByModel(articles) {
   const g = {};
   articles.forEach(a => {
@@ -500,7 +436,6 @@ function renderCard(g) {
   });
 
   const photoUrl = PHOTOS[g.modele] || "";
-
   const genreLabel = g.genre.charAt(0) + g.genre.slice(1).toLowerCase();
   const badgeClass = g.genre==="HOMME" ? "badge-homme" : g.genre==="FEMME" ? "badge-femme" : "badge-enfant";
 
@@ -519,6 +454,10 @@ function renderCard(g) {
   const tailleBadge = (activeTaille && dispoTailles.includes(activeTaille))
     ? `<span class="taille-badge">${activeTaille} ✓</span>` : "";
 
+  // NOUVEAU : badge "plus que X en stock" quand le stock total dispo est bas, pour créer l'urgence
+  const stockBadge = (dispos.length > 0 && dispos.length <= SEUIL_STOCK_BAS)
+    ? `<span class="stock-badge">Plus que ${dispos.length} en stock</span>` : "";
+
   const btnLabel = (activeTaille && dispoTailles.includes(activeTaille))
     ? `Réserver en ${activeTaille}` : "Réserver";
 
@@ -533,6 +472,7 @@ function renderCard(g) {
       ${photoUrl ? photoTag(photoUrl, g.modele, "", true) : '<span class="card-icon">🧥</span>'}
       <span class="genre-badge ${badgeClass}">${genreLabel}</span>
       ${tailleBadge}
+      ${stockBadge}
     </div>
     <div class="card-body">
       <div class="card-model">${g.nomAffiche}</div>
@@ -546,8 +486,6 @@ function renderCard(g) {
   </div>`;
 }
 
-// ── COULEUR REF ─────────────────────────────────────────────
-// Tooltip mobile : tap pour afficher le nom de la couleur 2s
 function toggleSwatchTip(el, event) {
   event.stopPropagation();
   document.querySelectorAll(".swatch.tip-active").forEach(s => { if (s!==el) s.classList.remove("tip-active"); });
@@ -557,7 +495,6 @@ function toggleSwatchTip(el, event) {
   }
 }
 
-// ── FILTRES GENRE ───────────────────────────────────────────
 document.getElementById("filters").addEventListener("click", e => {
   if (!e.target.dataset.genre) return;
   document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
@@ -567,7 +504,6 @@ document.getElementById("filters").addEventListener("click", e => {
   renderCatalogue();
 });
 
-// ── FORMULAIRE ARTICLE (couleur/taille) ──────────────────────
 function openResa(modele, genre) {
   const groupe = groupByModel(allArticles).find(g => g.modele === modele);
   resaState = { modele, genre, nomAffiche: groupe ? groupe.nomAffiche : modele, couleur:null, taille:activeTaille, articleId:null };
@@ -588,7 +524,6 @@ function closeResa() {
 
 function renderResaTaille() {
   const el = document.getElementById("resaTailleZone");
-
   const arts   = allArticles.filter(a => baseModele(a.modele) === resaState.modele);
   const dispos = [...new Set(arts.filter(a => a.statut==="DISPONIBLE").map(a => a.taille))];
   const toutes = [...new Set(arts.map(a => a.taille))].sort((a,b) => {
@@ -598,7 +533,6 @@ function renderResaTaille() {
     return a.localeCompare(b);
   });
 
-  // Si la taille présélectionnée (via la barre du haut) n'est pas dispo pour ce modèle, on la réinitialise.
   if (resaState.taille && !dispos.includes(resaState.taille)) {
     resaState.taille = null;
     resaState.couleur = null;
@@ -621,12 +555,10 @@ function selectTailleResa(taille) {
 
 function renderResaSwatches() {
   const el = document.getElementById("resaSwatches");
-
   if (!resaState.taille) {
     el.innerHTML = `<span style="font-size:13px;color:#999">← Choisissez d'abord une taille</span>`;
     return;
   }
-
   const arts = allArticles.filter(a => baseModele(a.modele) === resaState.modele && a.taille === resaState.taille);
   const dispoCouleurs = [...new Set(arts.filter(a => a.statut==="DISPONIBLE").map(a => a.couleur))];
   const toutesColors = [...new Set(arts.map(a => a.couleur))];
@@ -660,28 +592,19 @@ function selectCouleur(couleur) {
   renderResaSwatches();
 }
 
-// ── PANIER : ajout depuis le formulaire article ──────────────
 function addToCart() {
   if (!resaState.couleur)   { alert("Veuillez choisir une couleur."); return; }
   if (!resaState.taille)    { alert("Veuillez choisir une taille."); return; }
   if (!resaState.articleId) { alert("Cet article n'est plus disponible dans cette combinaison."); return; }
-
   if (cartItems.some(it => it.articleId === resaState.articleId)) {
     alert("Cet article est déjà dans votre panier.");
     return;
   }
-
   const art = allArticles.find(a => a.id === resaState.articleId);
   cartItems.push({
-    articleId:  resaState.articleId,
-    modele:     resaState.modele,
-    nomAffiche: resaState.nomAffiche || resaState.modele,
-    genre:      resaState.genre,
-    couleur:    resaState.couleur,
-    taille:     resaState.taille,
-    prixVendu:  art?.prix || 0,
+    articleId:  resaState.articleId, modele: resaState.modele, nomAffiche: resaState.nomAffiche || resaState.modele,
+    genre: resaState.genre, couleur: resaState.couleur, taille: resaState.taille, prixVendu: art?.prix || 0,
   });
-
   updateCartCount();
   const btn = document.getElementById("btnAddCart");
   btn.classList.add("in-cart");
@@ -689,28 +612,19 @@ function addToCart() {
   setTimeout(() => { closeResa(); }, 700);
 }
 
-// ── Réservation rapide : ajoute (si besoin) puis va direct au formulaire pour CET article seul
 function quickResa() {
   if (!resaState.couleur)   { alert("Veuillez choisir une couleur."); return; }
   if (!resaState.taille)    { alert("Veuillez choisir une taille."); return; }
   if (!resaState.articleId) { alert("Cet article n'est plus disponible dans cette combinaison."); return; }
-
   const art = allArticles.find(a => a.id === resaState.articleId);
   const item = {
-    articleId:  resaState.articleId,
-    modele:     resaState.modele,
-    nomAffiche: resaState.nomAffiche || resaState.modele,
-    genre:      resaState.genre,
-    couleur:    resaState.couleur,
-    taille:     resaState.taille,
-    prixVendu:  art?.prix || 0,
+    articleId: resaState.articleId, modele: resaState.modele, nomAffiche: resaState.nomAffiche || resaState.modele,
+    genre: resaState.genre, couleur: resaState.couleur, taille: resaState.taille, prixVendu: art?.prix || 0,
   };
-
   if (!cartItems.some(it => it.articleId === item.articleId)) {
     cartItems.push(item);
     updateCartCount();
   }
-
   closeResa();
   openCartForm();
 }
@@ -719,7 +633,6 @@ function updateCartCount() {
   document.getElementById("cartCount").textContent = cartItems.length;
 }
 
-// ── PANIER : overlay liste ────────────────────────────────────
 function openCart() {
   renderCartList();
   document.getElementById("cartOverlay").classList.add("visible");
@@ -776,15 +689,16 @@ function removeFromCart(idx) {
   renderCartList();
 }
 
-// ── PANIER : passage au formulaire coordonnées ────────────────
 function openCartForm() {
   if (!cartItems.length) return;
   closeCart();
   document.getElementById("formSubtitle").textContent =
     `${cartItems.length} article${cartItems.length>1?"s":""} à réserver`;
-  ["inputPrenom","inputTel","inputEmail"].forEach(id => document.getElementById(id).value = "");
+  ["inputNom","inputPrenom","inputTel","inputEmail"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("inputConsent").checked = false;
   document.getElementById("confirmBox").classList.remove("visible");
   document.getElementById("btnSubmit").disabled = false;
+  document.getElementById("btnSubmit").style.display = "";
   document.getElementById("btnSubmit").textContent = "Confirmer ma réservation";
   document.getElementById("formOverlay").classList.add("visible");
   document.body.style.overflow = "hidden";
@@ -794,26 +708,40 @@ function closeForm() {
   document.body.style.overflow = "";
 }
 
-// ── ENVOI GROUPÉ ────────────────────────────────────────────
+// Génère un code court à présenter en magasin — plus fiable que le seul nom pour retrouver la réservation
+function genCode() {
+  return "MX-" + Math.floor(1000 + Math.random()*9000);
+}
+
 async function submitResa() {
+  const nom    = document.getElementById("inputNom").value.trim();
   const prenom = document.getElementById("inputPrenom").value.trim();
   const tel    = document.getElementById("inputTel").value.trim();
   const email  = document.getElementById("inputEmail").value.trim();
+  const consent = document.getElementById("inputConsent").checked;
 
   if (!cartItems.length)    { alert("Votre panier est vide."); return; }
+  if (!nom)                 { alert("Veuillez entrer votre nom."); return; }
   if (!prenom)              { alert("Veuillez entrer votre prénom."); return; }
   if (!tel)                 { alert("Veuillez entrer votre téléphone."); return; }
   if (!email||!email.includes("@")) { alert("Veuillez entrer un email valide."); return; }
+  if (!consent)             { alert("Merci de cocher la case de consentement pour continuer."); return; }
 
   const btn = document.getElementById("btnSubmit");
   btn.disabled = true;
   btn.textContent = "Envoi en cours…";
 
+  const code = genCode();
+
   try {
+    // NOTE développeur : le backend (Google Apps Script) ne reçoit pour l'instant que
+    // prenom/telephone/email. "nom" et "code" sont envoyés en plus ci-dessous — il faut
+    // ajouter ces deux colonnes côté Apps Script / Google Sheet pour qu'ils soient stockés
+    // et exploitables en magasin.
     const res = await fetch(GAS_URL, {
       method:"POST", redirect:"follow",
       headers:{"Content-Type":"text/plain"},
-      body:JSON.stringify({ items: cartItems.map(it => it.articleId), prenom, telephone:tel, email }),
+      body:JSON.stringify({ items: cartItems.map(it => it.articleId), nom, prenom, telephone:tel, email, code }),
     });
     const text = await res.text();
     let data;
@@ -837,13 +765,14 @@ async function submitResa() {
       }
 
       document.getElementById("confirmBox").classList.add("visible");
+      document.getElementById("confirmCode").textContent = data.code || code;
       document.getElementById("confirmText").innerHTML =
         `<strong>Réservation confirmée !</strong><br>
-        Email envoyé à <strong>${email}</strong> avec le récapitulatif.<br><br>
+        Présentez ce code ou votre nom en boutique. Email envoyé à <strong>${email}</strong> avec le récapitulatif.<br><br>
         ${listeHtml}<br><br>
         À récupérer avant le <strong>${data.dateLimite}</strong>.${erreursHtml}<br><br>
         📍 18 Rue du Moulin aux Moines, 72650 La Chapelle-Saint-Aubin`;
-      btn.textContent = "✅ Réservé !";
+      btn.style.display = "none";
 
       cartItems = [];
       updateCartCount();
@@ -859,18 +788,10 @@ async function submitResa() {
   }
 }
 
-document.getElementById("resaOverlay").addEventListener("click", function(e) {
-  if (e.target===this) closeResa();
-});
-document.getElementById("cartOverlay").addEventListener("click", function(e) {
-  if (e.target===this) closeCart();
-});
-document.getElementById("formOverlay").addEventListener("click", function(e) {
-  if (e.target===this) closeForm();
-});
+document.getElementById("resaOverlay").addEventListener("click", function(e) { if (e.target===this) closeResa(); });
+document.getElementById("cartOverlay").addEventListener("click", function(e) { if (e.target===this) closeCart(); });
+document.getElementById("formOverlay").addEventListener("click", function(e) { if (e.target===this) closeForm(); });
 
-// Recale la barre de tailles sticky sous le header, dont la hauteur varie
-// selon la largeur d'écran (le texte du header peut passer sur 2 lignes).
 function syncHeaderOffset() {
   const header = document.querySelector("header");
   document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
@@ -879,8 +800,6 @@ syncHeaderOffset();
 window.addEventListener("resize", syncHeaderOffset);
 window.addEventListener("orientationchange", syncHeaderOffset);
 
-// Header compact au défilement : réduit le logo et masque slogan/prix pour
-// laisser plus de place au catalogue une fois qu'on a commencé à scroller.
 const headerEl = document.querySelector("header");
 let headerIsCompact = false;
 let scrollTicking = false;
@@ -889,7 +808,6 @@ function updateHeaderCompact() {
   if (shouldBeCompact !== headerIsCompact) {
     headerIsCompact = shouldBeCompact;
     headerEl.classList.toggle("compact", headerIsCompact);
-    // La hauteur du header change avec l'animation : on resynchronise après la transition.
     setTimeout(syncHeaderOffset, 220);
   }
   scrollTicking = false;
